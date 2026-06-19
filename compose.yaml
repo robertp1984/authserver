@@ -1,0 +1,35 @@
+name: authserver
+
+services:
+  postgresql:
+    image: postgres:18.0
+    hostname: postgresql
+    volumes:
+      - data-postgresql:/var/lib/postgresql/18/docker
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=auth
+      - POSTGRES_HOST_AUTH_METHOD=scram-sha-256
+    restart: no
+
+  authserver:
+    build:
+      context: .
+      tags:
+        - authserver:0.0.1
+        - robertp22/authserver:0.0.1
+    hostname: authserver
+    ports:
+      - "9000:9000"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgresql:5432/auth
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
+    restart: on-failure
+    depends_on:
+      - postgresql
+
+volumes:
+  data-postgresql:
