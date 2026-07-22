@@ -1,6 +1,4 @@
-FROM amazoncorretto:26.0.0
-
-RUN yum -y install shadow-utils
+FROM eclipse-temurin:26-jre-ubi10-minimal
 
 RUN groupadd app && adduser -g app app
 
