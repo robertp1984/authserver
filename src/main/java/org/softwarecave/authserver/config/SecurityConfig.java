@@ -86,7 +86,8 @@ public class SecurityConfig {
         return (authorize) -> authorize
                 .requestMatchers(HttpMethod.GET, "/actuator",
                         "/actuator/health", "/actuator/health/**",
-                        "/actuator/info").permitAll()
+                        "/actuator/info",
+                        "/actuator/prometheus").permitAll()
                 .anyRequest().authenticated();
     }
 

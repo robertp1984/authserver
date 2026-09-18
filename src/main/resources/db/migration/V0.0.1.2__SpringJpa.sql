@@ -35,7 +35,7 @@ values ('f0d59d4c-e9a7-4bc1-870f-d47d60a6b62e',
         'authorization_code,refresh_token,client_credentials',
         'http://127.0.0.1:8080/login/oauth2/code/oidc-client',
         'http://127.0.0.1:8080/',
-        'openid,profile,asset.read',
+        'openid,profile,asset.read,assetclass.read',
         '{"@class":"java.util.Collections$UnmodifiableMap","settings.client.require-proof-key":true,"settings.client.require-authorization-consent":true}',
         '{"@class":"java.util.Collections$UnmodifiableMap","settings.token.reuse-refresh-tokens":true,"settings.token.x509-certificate-bound-access-tokens":false,"settings.token.id-token-signature-algorithm":["org.springframework.security.oauth2.jose.jws.SignatureAlgorithm","RS256"],"settings.token.access-token-time-to-live":["java.time.Duration","PT5M"],"settings.token.access-token-format":{"@class":"org.springframework.security.oauth2.server.authorization.settings.OAuth2TokenFormat","value":"self-contained"},"settings.token.refresh-token-time-to-live":["java.time.Duration","PT1H"],"settings.token.authorization-code-time-to-live":["java.time.Duration","PT5M"],"settings.token.device-code-time-to-live":["java.time.Duration","PT5M"]}'),
 
@@ -49,7 +49,7 @@ values ('f0d59d4c-e9a7-4bc1-870f-d47d60a6b62e',
         'authorization_code,refresh_token,client_credentials',
         'http://127.0.0.1:8080/login/oauth2/code/oidc-client',
         'http://127.0.0.1:8080/',
-        'openid,profile,asset.read,asset.write,actuator.read,actuator.write',
+        'openid,profile,assetclass.read,assetclass.write,asset.read,asset.write,actuator.read,actuator.write',
         '{"@class":"java.util.Collections$UnmodifiableMap","settings.client.require-proof-key":true,"settings.client.require-authorization-consent":true}',
         '{"@class":"java.util.Collections$UnmodifiableMap","settings.token.reuse-refresh-tokens":true,"settings.token.x509-certificate-bound-access-tokens":false,"settings.token.id-token-signature-algorithm":["org.springframework.security.oauth2.jose.jws.SignatureAlgorithm","RS256"],"settings.token.access-token-time-to-live":["java.time.Duration","PT5M"],"settings.token.access-token-format":{"@class":"org.springframework.security.oauth2.server.authorization.settings.OAuth2TokenFormat","value":"self-contained"},"settings.token.refresh-token-time-to-live":["java.time.Duration","PT1H"],"settings.token.authorization-code-time-to-live":["java.time.Duration","PT5M"],"settings.token.device-code-time-to-live":["java.time.Duration","PT5M"]}');
 
