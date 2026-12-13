@@ -1,6 +1,6 @@
 FROM eclipse-temurin:26-jre-ubi10-minimal
 
-RUN groupadd app && adduser -g app app
+RUN groupadd -g 1000 app && adduser -u 1000 -g app app
 
 WORKDIR /app
 RUN chown app:app /app
