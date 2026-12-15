@@ -122,7 +122,7 @@ jobs:
         id: meta
         run: |
           CHART_VERSION=$(yq '.version' "${CHART_DIR}/Chart.yaml")
-          APP_VERSION=$(awk -F= '/^ARG VERSION=/ {print $2;exit}' ./Dockerfile)
+          APP_VERSION=$(yq '.appVersion' "${CHART_DIR}/Chart.yaml)
           test -n "${CHART_VERSION}"
           test -n "${APP_VERSION}"
           echo "chart=${CHART_VERSION}" >> "${GITHUB_OUTPUT}"
